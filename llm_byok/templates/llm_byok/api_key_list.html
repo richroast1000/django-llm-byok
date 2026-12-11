@@ -1,0 +1,10 @@
+{% extends byok_base_template|default:"llm_byok/base.html" %}
+
+{% block title %}API Keys & Providers{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Account Settings</h1>
+    {% include "llm_byok/components/_provider_keys_card.html" %}
+</div>
+{% endblock %}

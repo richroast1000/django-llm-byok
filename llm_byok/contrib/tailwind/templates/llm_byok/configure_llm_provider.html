@@ -1,0 +1,49 @@
+{% extends byok_base_template|default:"llm_byok/base.html" %}
+
+{% block title %}Select Models - {{ provider.name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <div>
+        <a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}" class="text-sm font-semibold text-slate-500 hover:text-indigo-600">
+            &larr; Back to Settings
+        </a>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 mt-3">Select Models from {{ provider.name }}</h1>
+    </div>
+
+    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 text-sm text-indigo-900 font-medium">
+        {{ provider.name }} offers multiple model versions. Select the ones you want to use.
+    </div>
+
+    <form method="POST" class="space-y-6">
+        {% csrf_token %}
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden divide-y divide-slate-100">
+            {% for version in versions %}
+                <label class="flex items-center gap-4 px-6 py-4 hover:bg-slate-50 transition-colors cursor-pointer">
+                    <input type="checkbox" name="selected_models" value="{{ version.id }}" class="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" {% if version.id in selected_ids %}checked{% endif %}>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-slate-900">{{ version.llm_model.name }}</span>
+                            <span class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded text-[10px] font-bold uppercase">{{ version.name }}</span>
+                        </div>
+                        {% if version.description %}
+                            <p class="text-xs text-slate-500 mt-1">{{ version.description }}</p>
+                        {% endif %}
+                    </div>
+                </label>
+            {% empty %}
+                <div class="px-6 py-12 text-center text-slate-500">No models available for this provider.</div>
+            {% endfor %}
+        </div>
+
+        <div class="flex justify-end gap-4">
+            <a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}" class="px-6 py-3 bg-white border border-slate-200 text-slate-700 rounded-xl font-bold hover:bg-slate-50">
+                Cancel
+            </a>
+            <button type="submit" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-colors">
+                Save Selection
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

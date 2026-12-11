@@ -1,0 +1,33 @@
+{% extends byok_base_template|default:"llm_byok/base.html" %}
+
+{% block title %}Select Models - {{ provider.name }}{% endblock %}
+
+{% block content %}
+<div>
+    <p><a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}">Back to Settings</a></p>
+    <h1>Select Models from {{ provider.name }}</h1>
+    <p>{{ provider.name }} offers multiple model versions. Select the ones you want to use.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {% for version in versions %}
+            <div>
+                <label>
+                    <input type="checkbox" name="selected_models" value="{{ version.id }}" {% if version.id in selected_ids %}checked{% endif %}>
+                    <strong>{{ version.llm_model.name }}</strong> ({{ version.name }})
+                    {% if version.description %}
+                        <span>&mdash; {{ version.description }}</span>
+                    {% endif %}
+                </label>
+            </div>
+        {% empty %}
+            <p>No models available for this provider.</p>
+        {% endfor %}
+
+        <div>
+            <a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}">Cancel</a>
+            <button type="submit">Save Selection</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

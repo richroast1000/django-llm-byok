@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-llm-byok"
+version = "0.1.0"
+authors = [
+  { name = "Richa", email = "richa@example.com" },
+]
+description = "A reusable Django app for Bring Your Own Key (BYOK) LLM provider management, encrypted key storage, and per-user model selection."
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Framework :: Django",
+]
+dependencies = [
+    "django>=4.2",
+    "cryptography>=42.0",
+    "requests>=2.31",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/richroast1000/django-llm-byok"
+"Bug Tracker" = "https://github.com/richroast1000/django-llm-byok/issues"
+
+[project.optional-dependencies]
+langchain = [
+    "langchain>=0.3",
+    "langchain-openai",
+    "langchain-anthropic",
+    "langchain-google-genai",
+    "langchain-mistralai",
+]
+
+[tool.setuptools]
+packages = [
+    "llm_byok",
+    "llm_byok.migrations",
+    "llm_byok.management",
+    "llm_byok.management.commands",
+    "llm_byok.contrib",
+    "llm_byok.contrib.tailwind",
+]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"llm_byok" = ["templates/**/*.html", "migrations/*.py"]
+"llm_byok.contrib.tailwind" = ["templates/**/*.html"]

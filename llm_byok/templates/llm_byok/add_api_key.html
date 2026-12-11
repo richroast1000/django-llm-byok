@@ -1,0 +1,39 @@
+{% extends byok_base_template|default:"llm_byok/base.html" %}
+
+{% block title %}Add API Key{% endblock %}
+
+{% block content %}
+<div>
+    <p><a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}">Back to Settings</a></p>
+    <h1>Add API Key</h1>
+    <p>Bring Your Own Key: Connect your LLM provider.</p>
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div>{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div>
+            <label for="{{ form.provider.id_for_label }}">LLM Provider</label>
+            {{ form.provider }}
+            {% if form.provider.errors %}
+                <div>{{ form.provider.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.api_key.id_for_label }}">API Key</label>
+            {{ form.api_key }}
+            {% if form.api_key.errors %}
+                <div>{{ form.api_key.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <button type="submit">Save API Key</button>
+            <a href="{% url byok_settings_url_name|default:'llm_byok:api_key_list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

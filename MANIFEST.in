@@ -1,0 +1,4 @@
+include README.md
+recursive-include llm_byok/templates *.html
+recursive-include llm_byok/contrib/tailwind/templates *.html
+recursive-include llm_byok/migrations *.py

@@ -1,0 +1,25 @@
+{% load static %}
+<section>
+    <h2>Configured LLM Providers</h2>
+    {% if api_keys %}
+        <ul>
+            {% for key in api_keys %}
+                <li>
+                    <strong>{{ key.provider.name }}</strong>
+                    &mdash;
+                    <code>{{ key.masked_key }}</code>
+                    <span>({{ key.selected_count }}/{{ key.total_count }} models enabled)</span>
+                    <span>Added on {{ key.created_at|date:"M d, Y" }}</span>
+                    <a href="{% url 'llm_byok:configure_llm_provider' key.provider.id %}">Configure</a>
+                    <form action="{% url 'llm_byok:delete_api_key' key.id %}" method="POST" onsubmit="return confirm('Are you sure you want to delete this API key?');" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Delete API Key</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No keys added yet. Connect your own LLM API keys to get started.</p>
+    {% endif %}
+    <p><a href="{% url 'llm_byok:add_api_key' %}">Add API Key</a></p>
+</section>

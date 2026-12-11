@@ -1,0 +1,13 @@
+{% extends byok_base_template|default:"llm_byok/base.html" %}
+
+{% block title %}Account Settings{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto space-y-8">
+    <div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-slate-900">Account Settings</h1>
+        <p class="text-lg text-slate-500 mt-2">Manage your LLM provider API keys</p>
+    </div>
+    {% include "llm_byok/components/_provider_keys_card.html" %}
+</div>
+{% endblock %}
